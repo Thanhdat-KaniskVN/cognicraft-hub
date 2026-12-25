@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="main-website show" id="main-website">
+    <header class="hero-matrix">
+        <div class="hero-header">
+            <div class="title-wrapper">
+                <div class="accent-line"></div>
+                <div>
+                    <p class="greeting">Admin Panel</p>
+                    <h1 class="matrix-title">Roadmap Manager<span class="dot-end">.</span></h1>
+                </div>
+            </div>
+            <p class="matrix-subtitle">Manage nodes, links and content</p>
+        </div>
+    </header>
+
+    <section style="max-width:900px; margin:2rem auto; padding:0 1.5rem;">
+        <div style="display:grid; gap:1.5rem;">
+            <!-- Node Manager -->
+            <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:12px; padding:1.5rem;">
+                <h2 style="margin-bottom:1rem; color:var(--text-primary);">Nodes</h2>
+                <div id="node-list" style="display:flex; flex-direction:column; gap:0.5rem;"></div>
+            </div>
+
+            <!-- Link Manager -->
+            <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:12px; padding:1.5rem;">
+                <h2 style="margin-bottom:1rem; color:var(--text-primary);">Links</h2>
+                <div id="link-list" style="display:flex; flex-direction:column; gap:0.5rem;"></div>
+            </div>
+
+            <!-- Likes -->
+            <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:12px; padding:1.5rem;">
+                <h2 style="margin-bottom:1rem; color:var(--text-primary);">Likes</h2>
+                <p id="like-count" style="color:var(--text-muted);">Loading...</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    fetch('/api/roadmap').then(r => r.json()).then(data => {
+        const nodeList = document.getElementById('node-list');
+        data.nodes.forEach(n => {
+            const div = document.createElement('div');
+            div.style.cssText = 'padding:0.5rem; border-bottom:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center;';
+            div.innerHTML = '<span style="color:var(--text-primary);"><strong>' + n.id + '</strong> — ' + n.name + '</span>';
+            const btn = document.createElement('button');
+            btn.textContent = 'Delete';
+            btn.style.cssText = 'background:#ef4444; color:white; border:none; padding:4px 12px; border-radius:6px; cursor:pointer; font-size:0.8rem;';
+            btn.onclick = () => { if(confirm('Delete node ' + n.id + '?')) fetch('/api/admin/node/' + n.id, {method:'DELETE'}).then(() => location.reload()); };
+            div.appendChild(btn);
+            nodeList.appendChild(div);
+        });
+
+        const linkList = document.getElementById('link-list');
+        data.links.forEach(l => {
+            const div = document.createElement('div');
+            div.style.cssText = 'padding:0.5rem; border-bottom:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center;';
+            div.innerHTML = '<span style="color:var(--text-primary);">' + l.source + ' → ' + l.target + '</span>';
+            const btn = document.createElement('button');
+            btn.textContent = 'Delete';
+            btn.style.cssText = 'background:#ef4444; color:white; border:none; padding:4px 12px; border-radius:6px; cursor:pointer; font-size:0.8rem;';
+            btn.onclick = () => { if(confirm('Delete link?')) fetch('/api/admin/link', {method:'DELETE', headers:{'Content-Type':'application/json'}, body:JSON.stringify(l)}).then(() => location.reload()); };
+            div.appendChild(btn);
+            linkList.appendChild(div);
+        });
+    });
+
+    fetch('/api/likes').then(r => r.json()).then(d => {
+        document.getElementById('like-count').textContent = 'Total likes: ' + d.count;
+    });
+});
+</script>
+{% endblock %}
