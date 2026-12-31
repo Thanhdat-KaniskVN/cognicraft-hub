@@ -1,9 +1,28 @@
 from flask import Flask, render_template, jsonify, request
+import hmac
 import json
 import os
 
 app = Flask(__name__)
 DATA_FILE = os.path.join(app.root_path, 'data', 'roadmap.json')
+
+# --- KHÓA PHẦN SỬA ---
+# Mọi lệnh ghi và trang /admin cần mật khẩu HUB_ADMIN_PASSWORD (đặt trên máy chủ, từ 12 ký tự).
+# Chưa đặt thì khóa hẳn. Đường ghi mới thêm sau này cũng tự bị khóa, trừ khi có tên trong OPEN_WRITES.
+OPEN_WRITES = {'add_like'}
+
+@app.before_request
+def only_the_owner_writes():
+    reading = request.method in ('GET', 'HEAD', 'OPTIONS')
+    if (reading and request.endpoint != 'admin') or request.endpoint in OPEN_WRITES:
+        return None
+    password = os.environ.get('HUB_ADMIN_PASSWORD', '')
+    if len(password) < 12:
+        return jsonify({"status": "error", "message": "Editing is locked"}), 403
+    given = request.authorization
+    if given and given.type == 'basic' and hmac.compare_digest((given.password or '').encode(), password.encode()):
+        return None
+    return jsonify({"status": "error", "message": "Password needed"}), 401, {'WWW-Authenticate': 'Basic realm="CogniCraft Hub", charset="UTF-8"'}
 
 def read_data():
     with open(DATA_FILE, 'r', encoding='utf-8') as f:
@@ -114,4 +133,4 @@ def save_note():
 if __name__ == '__main__':
     import os
     port = int(os.environ.get('PORT', 5000))
-    app.run(host='0.0.0.0', port=port, debug=True)
+    app.run(host='0.0.0.0', port=port)
