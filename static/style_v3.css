@@ -126,14 +126,29 @@ body[data-theme="light"] .project-card:hover { border-color: rgba(0, 0, 0, 0.2);
 .book-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.2rem; }
 .book-author { font-size: 0.85rem; color: var(--text-secondary); font-style: italic; margin-bottom: 1rem; }
 .book-link { font-family: var(--font-mono); font-size: 0.85rem; border-bottom: 1px solid var(--text-primary); padding-bottom: 2px; color: var(--text-primary); text-decoration: none; }
-/* CONTACT PAGE FIXED */
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
-.contact-item { display: flex; align-items: center; gap: 1rem; padding: 1.5rem; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; transition: all 0.3s; text-decoration: none; color: var(--text-primary); }
-.contact-item:hover { border-color: var(--text-muted); transform: translateY(-2px); }
-.contact-icon { width: 24px; height: 24px; color: var(--text-secondary); }
-.contact-name { font-weight: 600; display: block; margin-bottom: 0.2rem; }
-.contact-desc { font-size: 0.85rem; color: var(--text-secondary); }
-@media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
+/* CONTACT PAGE: the top padding clears the fixed 70px navbar */
+.contact-page { max-width: 880px; margin: 0 auto; padding: clamp(130px, 20vh, 200px) 2rem 6rem; }
+.contact-page h1 { font-size: clamp(2.75rem, 7vw, 4.5rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.04em; }
+.contact-lead { color: var(--text-secondary); font-size: 1.1rem; margin-top: 1rem; }
+.contact-mail { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin: 3.5rem 0 4rem; }
+.contact-mail > a { font-size: clamp(1.2rem, 4vw, 2rem); font-weight: 500; letter-spacing: -0.02em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; text-decoration-color: var(--text-muted); transition: text-decoration-color 0.2s; }
+.contact-mail > a:hover { text-decoration-color: currentColor; }
+.contact-mail button { min-height: 44px; padding: 0 1.1rem; background: none; border: 1px solid var(--border-color); border-radius: 22px; color: var(--text-primary); font: 500 0.9rem var(--font-main); cursor: pointer; transition: border-color 0.2s; }
+.contact-mail button:hover { border-color: var(--text-secondary); }
+.contact-mail span { color: var(--text-secondary); font-size: 0.9rem; }
+.contact-list { list-style: none; border-top: 1px solid var(--border-color); }
+.contact-list li { border-bottom: 1px solid var(--border-color); }
+.contact-list a { display: grid; grid-template-columns: 20px 9rem 1fr 18px; gap: 1rem; align-items: center; min-height: 72px; }
+.contact-list svg { width: 20px; height: 20px; color: var(--text-secondary); }
+.contact-list .contact-go { width: 18px; height: 18px; transition: transform 0.2s, color 0.2s; }
+.contact-list a:hover .contact-go { color: var(--text-primary); transform: translate(2px, -2px); }
+.contact-name { font-weight: 500; }
+.contact-desc { color: var(--text-secondary); font-size: 0.95rem; }
+.contact-note { color: var(--text-secondary); font-size: 0.95rem; margin-top: 2.5rem; }
+.contact-note a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 0.25em; }
+.contact-page a:focus-visible, .contact-page button:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 4px; border-radius: 4px; }
+@media (max-width: 768px) { .contact-page { padding-inline: 1.5rem; } .contact-list a { grid-template-columns: 20px 5.5rem 1fr 18px; } }
+@media (prefers-reduced-motion: reduce) { .contact-page * { transition: none !important; } }
 /* =========================================
    ROADMAP LAYOUT (3 CỘT CÂN ĐỐI)
    ========================================= */
