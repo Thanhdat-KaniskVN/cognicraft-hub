@@ -1,0 +1,15 @@
+{# One place for what each app is called, says and links to; both About and Projects read it. #}
+{% set apps = {
+    'ferio': ('Ferio', 'A writing studio for long fiction. It remembers who is hurt, who holds what, and which setups are still waiting to pay off.', 'https://feriostudio.com', 'Open Ferio'),
+    'solipse': ('Solipse', 'A coding agent for the terminal and the cloud. Describe a bug, read every changed line, get a fix that passed the tests.', 'https://solipse.app', 'Open Solipse'),
+    'prain': ('Prain', 'A study app that sets the questions, watches how you work, and comes back just as the memory starts to fade.', 'https://cognicarft-infra.onrender.com/prain', 'About Prain'),
+    'aloxis': ('Aloxis', 'One drawing in, a whole movement out: clean animation frames ready for games and film.', 'https://cognicarft-infra.onrender.com/aloxis', 'About Aloxis'),
+} %}
+{% macro work(key) %}{% set name, says, to, label = apps[key] %}
+<a class="work" href="{{ to }}" target="_blank" rel="noopener">
+    <img src="/static/work/{{ key }}.webp" width="1280" height="720" alt="{{ name }} on screen" decoding="async">
+    <h3>{{ name }}</h3>
+    <p>{{ says }}</p>
+    <span class="work-go">{{ label }}</span>
+</a>
+{% endmacro %}

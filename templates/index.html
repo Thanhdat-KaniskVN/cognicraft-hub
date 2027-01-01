@@ -1,53 +1,31 @@
 {% extends "base.html" %}
+{% from "work.html" import work %}
 {% block content %}
-<!-- TRANG WEB CHÃNH -->
-<div class="main-website show" id="main-website">
-    
-    <!-- NÃºt Like (ÄÆ°a lÃªn gÃ³c trÃªn bÃªn pháº£i) -->
-    
+<header class="hole">
+    <video id="hole" muted loop playsinline preload="auto" poster="/static/work/hole.webp" aria-hidden="true" tabindex="-1"><source src="/static/work/hole.mp4" type="video/mp4"></video>
+    <div class="hole-says">
+        <h1>Phạm<br>Thành Đạt</h1>
+        <p>One person. A family of apps.</p>
+    </div>
+</header>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('hole').play().catch(() => {});</script>
+<main class="flow after-hole">
+    <p class="flow-big">I’m a first-year Data Science student at FPT University. I design, build and run CogniCraft: apps for writing, coding, studying and animation.</p>
 
-    <header class="hero-matrix">
-        <div class="hero-header">
-            <div class="title-wrapper">
-                <div class="accent-line"></div>
-                <div>
-                    <p class="greeting">Hi, I'm</p>
-                    <h1 class="matrix-title">Phạm Thành Đạt<span class="dot-end">.</span></h1>
-                </div>
-            </div>
-            <p class="matrix-subtitle">Data Science Student <span class="sep">/</span> FPT University</p>
+    <section aria-labelledby="now">
+        <h2 id="now">Running now</h2>
+        <div class="work-grid">{{ work('ferio') }}{{ work('solipse') }}</div>
+    </section>
+
+    <section aria-labelledby="about" class="flow-split">
+        <h2 id="about">How I work</h2>
+        <div>
+            <p>I learn by building: make something people can open and use, watch where it gets in their way, then fix it.</p>
+            <p>Alongside the apps I keep working on the foundations: mathematics, Python, SQL and machine learning.</p>
+            <p class="flow-more"><a href="/expertise">See my expertise</a></p>
         </div>
-        <div class="hero-main-content">
-            <div class="hero-terminal">
-                <div class="terminal-box">
-                    <div class="terminal-header">
-                        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-                        <span class="terminal-title">guest@cognicraft:~</span>
-                    </div>
-                    <div class="terminal-body">
-                        <p><span class="prompt">$</span> whoami</p>
-                        <p class="output" id="term-out-1"></p>
-                        <p id="term-cmd-2" style="display:none;"><span class="prompt">$</span> cat /etc/current_focus</p>
-                        <p class="output" id="term-out-2" style="color: var(--text-primary); font-weight: 600;"></p>
-                        <p id="term-cursor" style="display:none;"><span class="prompt">$</span> <span class="blink">_</span></p>
-                    </div>
-                </div>
-            </div>
-                        <div class="hero-explore">
-                <a href="/expertise" class="pro-card-btn">
-                    <div class="pro-btn-content">
-                        <span class="pro-btn-label">Interactive Portfolio</span>
-                        <h3 class="pro-btn-title">Explore Expertise</h3>
-                        <span class="pro-btn-desc">Visualize my tech stack, projects, and system architecture.</span>
-                    </div>
-                    <div class="pro-btn-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </header>
-    <section class="bento-section">
-            </section>
-</div>
+    </section>
+
+    <p class="flow-more flow-end"><a href="/projects">All projects</a><a href="/contact">Get in touch</a></p>
+</main>
 {% endblock %}
