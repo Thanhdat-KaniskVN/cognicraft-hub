@@ -10,34 +10,6 @@ themeToggles.forEach(btn => {
     });
 });
 
-// 2. TYPING EFFECT
-document.addEventListener('DOMContentLoaded', () => {
-    const out1 = document.getElementById('term-out-1');
-    if (!out1) return; 
-    const text1 = "First-year student, passionate about building systems. Sharing my self-development journey through a novel approach. Quite introverted but love helping others.";
-    const text2 = "Building strong foundations in Math & Computer Science.";
-    let i = 0, j = 0;
-    const t1 = setInterval(() => {
-        out1.textContent += text1.charAt(i);
-        i++;
-        if (i >= text1.length) {
-            clearInterval(t1);
-            document.getElementById('term-cmd-2').style.display = 'block';
-            setTimeout(() => {
-                const out2 = document.getElementById('term-out-2');
-                const t2 = setInterval(() => {
-                    out2.textContent += text2.charAt(j);
-                    j++;
-                    if (j >= text2.length) {
-                        clearInterval(t2);
-                        document.getElementById('term-cursor').style.display = 'block';
-                    }
-                }, 20);
-            }, 500);
-        }
-    }, 20);
-});
-
 // 3. MOBILE MENU LOGIC
 document.addEventListener('DOMContentLoaded', () => {
     const menuBtn = document.getElementById('mobile-menu-btn');
