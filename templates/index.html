@@ -1,12 +1,16 @@
 {% extends "base.html" %}
 {% from "work.html" import work %}
 {% block content %}
-<main class="flow">
-    <header class="flow-top">
-        <h1>Phạm Thành Đạt</h1>
-        <p class="flow-lead">I’m a first-year Data Science student at FPT University. I design, build and run CogniCraft, a small family of apps for writing, coding, studying and animation.</p>
-        <p class="flow-more"><a href="/projects">See the work</a><a href="/contact">Get in touch</a></p>
-    </header>
+<header class="hole">
+    <video id="hole" muted loop playsinline preload="auto" poster="/static/work/hole.webp" aria-hidden="true" tabindex="-1"><source src="/static/work/hole.mp4" type="video/mp4"></video>
+    <div class="hole-says">
+        <h1>Phạm<br>Thành Đạt</h1>
+        <p>One person. A family of apps.</p>
+    </div>
+</header>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('hole').play().catch(() => {});</script>
+<main class="flow after-hole">
+    <p class="flow-big">I’m a first-year Data Science student at FPT University. I design, build and run CogniCraft: apps for writing, coding, studying and animation.</p>
 
     <section aria-labelledby="now">
         <h2 id="now">Running now</h2>
@@ -17,9 +21,11 @@
         <h2 id="about">How I work</h2>
         <div>
             <p>I learn by building: make something people can open and use, watch where it gets in their way, then fix it.</p>
-            <p>Alongside the apps I keep working on the foundations: mathematics, Python, SQL and machine learning. The map of what I study is open to anyone.</p>
-            <p class="flow-more"><a href="/expertise">Explore the map</a></p>
+            <p>Alongside the apps I keep working on the foundations: mathematics, Python, SQL and machine learning.</p>
+            <p class="flow-more"><a href="/expertise">See my expertise</a></p>
         </div>
     </section>
+
+    <p class="flow-more flow-end"><a href="/projects">All projects</a><a href="/contact">Get in touch</a></p>
 </main>
 {% endblock %}

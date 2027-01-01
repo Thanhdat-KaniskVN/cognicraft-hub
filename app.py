@@ -35,9 +35,21 @@ def write_data(data):
 @app.route('/')
 def index(): return render_template('index.html')
 
+def subjects(data):
+    """Each main subject with what belongs to it; a topic reached from several goes to the first."""
+    under = {link['target'] for link in data['links']}
+    roots = [n for n in data['nodes'] if n['id'] not in under]
+    owner = {n['id']: n['id'] for n in roots}
+    for _ in data['nodes']:
+        for link in data['links']:
+            if link['source'] in owner:
+                owner.setdefault(link['target'], owner[link['source']])
+    return [(r, [n for n in data['nodes'] if n is not r and owner.get(n['id']) == r['id']]) for r in roots]
+
 @app.route('/expertise')
 def expertise():
-    return render_template('roadmap.html')
+    data = read_data()
+    return render_template('roadmap.html', map=data, groups=subjects(data))
 
 @app.route('/roadmap')
 def roadmap():

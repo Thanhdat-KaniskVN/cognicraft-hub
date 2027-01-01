@@ -1,58 +1,44 @@
 {% extends "base.html" %}
+{% block title %}Expertise | Phạm Thành Đạt{% endblock %}
 {% block content %}
-<div class="dashboard-layout">
-    <!-- CỘT TRÁI -->
-    <aside class="sidebar-left">
-        <div class="sidebar-header">Phase 1 & 2</div>
-        <div id="tree-left"></div>
-    </aside>
+{% set built = [
+    ('Interfaces people write and draw in', 'A manuscript editor with living scenes, a 3D character stage, and a coding screen that follows an agent as it works.', 'React, TypeScript, Next.js, Three.js', 'Ferio, Aloxis, Solipse'),
+    ('Agents that do the job', 'One plans, one writes the code, one runs the tests and turns down broken fixes. The person reads every line before it lands.', 'Python, FastAPI', 'Solipse'),
+    ('Memory and practice', 'Predicting when something is about to slip, and choosing the next question from it. Code exercises run inside the browser.', 'Python, WebAssembly', 'Prain'),
+    ('Pictures into motion', 'One drawing becomes a clean run of frames: background removed, duplicates dropped, feet kept in place.', 'TypeScript, Rust', 'Aloxis'),
+    ('Running it for real', 'Accounts, payments, file storage, backups and automated tests.', 'Flask, PostgreSQL, Cloudflare', 'CogniCraft'),
+] %}
+<main class="flow">
+    <header class="flow-top">
+        <h1>Expertise</h1>
+        <p class="flow-lead">What goes into the apps I run, and the subjects I study underneath them.</p>
+    </header>
 
-    <!-- CỘT GIỮA -->
-    <main class="main-content">
-        <!-- Khung đồ thị 3D -->
-        <div class="graph-container">
-            <!-- Các nút điều khiển nằm gọn bên trong -->
-            <div class="graph-search-wrapper">
-                <input type="text" id="search-input" placeholder="Search nodes..." class="graph-search-input">
-                <div id="search-dropdown" class="graph-search-dropdown"></div>
-            </div>
-            
-            <button class="btn-center" onclick="window.doCenter()">Center View</button>
-            
-            <div id="graph-loading" class="graph-loading">Loading 3D...</div>
-            <div id="3d-graph"></div>
-            
-            <div class="watermark">NeuroVault Architecture</div>
-            
-            <div class="graph-legend">
-                <div class="legend-item"><span class="dot" style="background:#3b82f6;"></span> Math</div>
-                <div class="legend-item"><span class="dot" style="background:#eab308;"></span> Python</div>
-                <div class="legend-item"><span class="dot" style="background:#ef4444;"></span> SQL</div>
-                <div class="legend-item"><span class="dot" style="background:#10a37f;"></span> Data Science</div>
-            </div>
-        </div>
+    <section aria-labelledby="built">
+        <h2 id="built">In the apps</h2>
+        <ul class="built">
+            {% for what, says, tools, where in built %}
+            <li><div><h3>{{ what }}</h3><p>{{ says }}</p></div><p class="built-in"><b>{{ where }}</b>{{ tools }}</p></li>
+            {% endfor %}
+        </ul>
+    </section>
+</main>
 
-        <!-- Khung Commit Log -->
-        <div class="commit-log-container">
-            <div class="commit-header">
-                <span class="commit-title">Recent Knowledge Commits</span>
-                <span class="commit-status">● Live</span>
-            </div>
-            <div class="commit-list" id="commit-log"></div>
-        </div>
-    </main>
+<section class="sky" aria-labelledby="sky">
+    <div class="sky-head"><h2 id="sky">Underneath</h2><p>The subjects I’m working through. Drag to turn, choose one to read.</p></div>
+    <canvas id="map" role="img" aria-label="A map of subjects; the same list follows below."></canvas>
+    <div id="map-said" aria-live="polite"></div>
+</section>
 
-    <!-- CỘT PHẢI -->
-    <aside class="sidebar-right">
-        <div class="sidebar-header">Phase 3 & 4</div>
-        <div id="tree-right" style="margin-bottom: 2rem;"></div>
-        
-        <div class="detail-panel" id="detail-panel">
-            <span class="panel-category">SECOND BRAIN NODE</span>
-            <h3 class="panel-title" id="panel-title">Select a node</h3>
-            <div class="panel-desc" id="panel-desc">Click on a node to view description.</div>
-            <div class="panel-links" id="panel-links"></div>
-        </div>
-    </aside>
-</div>
+<section class="flow index" aria-label="All subjects">
+    {% for root, under in groups %}
+    <div>
+        <button type="button" data-node="{{ root.id }}" aria-pressed="false"><b>{{ root.name.split('. ')[-1] }}</b></button>
+        {% for n in under %}<button type="button" data-node="{{ n.id }}" aria-pressed="false">{{ n.name }}</button>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</section>
+<script type="application/json" id="map-data">{{ map | tojson }}</script>
+<script src="/static/map.js?v=1" defer></script>
 {% endblock %}
